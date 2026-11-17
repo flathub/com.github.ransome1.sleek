@@ -35,7 +35,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/ransome1/sleek.git
-        commit: 41c903343bd2d26c58152273de73af1e27e692c4
+        commit: 7957a5590db42258b9688418d632622c883a3a79
       - type: script
         dest-filename: sleek-entrypoint.sh
         commands:
