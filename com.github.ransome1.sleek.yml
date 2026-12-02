@@ -50,12 +50,12 @@ modules:
       - type: file
         dest-filename: com.github.ransome1.sleek.deb
         url: https://github.com/ransome1/sleek/releases/download/v2.2.0/sleek-2.2.0-linux-arm64.deb
-        sha256: 1dbfacc69c006d5ca3421ed8ab4328a6fcece4be4ddcb2e38ef170a624084c3c
+        sha256: 766dcaeb4acc3f6df135962fb0b7af953621fd9a262be0bbf72ce42f3e6af910
         only-arches:
           - aarch64          
       - type: file
         dest-filename: com.github.ransome1.sleek.deb
         url: https://github.com/ransome1/sleek/releases/download/v2.2.0/sleek-2.2.0-linux-amd64.deb
-        sha256: 766dcaeb4acc3f6df135962fb0b7af953621fd9a262be0bbf72ce42f3e6af910
+        sha256: c8fc0efc92b98a12e4ef77939a1d2a23d4a2da866e7db8add55472bb2948062e
         only-arches:
           - x86_64
