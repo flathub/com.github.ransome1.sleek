@@ -35,7 +35,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/ransome1/sleek.git
-        commit: 7957a5590db42258b9688418d632622c883a3a79
+        commit: 4576b50081349cdcd6b11694c8fe870a7032c02c
       - type: script
         dest-filename: sleek-entrypoint.sh
         commands:
@@ -49,13 +49,13 @@ modules:
             fi
       - type: file
         dest-filename: com.github.ransome1.sleek.deb
-        url: https://github.com/ransome1/sleek/releases/download/v2.1.1/sleek-2.1.1-linux-arm64.deb
+        url: https://github.com/ransome1/sleek/releases/download/v2.2.0/sleek-2.2.0-linux-arm64.deb
         sha256: 1dbfacc69c006d5ca3421ed8ab4328a6fcece4be4ddcb2e38ef170a624084c3c
         only-arches:
           - aarch64          
       - type: file
         dest-filename: com.github.ransome1.sleek.deb
-        url: https://github.com/ransome1/sleek/releases/download/v2.1.1/sleek-2.1.1-linux-amd64.deb
-        sha256: fce4ac3a0d911aa03e3d0cd01727e560a29e9281fcb23b13dbefbd870b9e2f80
+        url: https://github.com/ransome1/sleek/releases/download/v2.2.0/sleek-2.2.0-linux-amd64.deb
+        sha256: 766dcaeb4acc3f6df135962fb0b7af953621fd9a262be0bbf72ce42f3e6af910
         only-arches:
           - x86_64
