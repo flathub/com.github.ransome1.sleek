@@ -1,61 +1,72 @@
 app-id: com.github.ransome1.sleek
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 base: org.electronjs.Electron2.BaseApp
-base-version: '25.08'
+base-version: '26.08'
 command: sleek
+
 finish-args:
   - --share=ipc
+  - --share=network
   - --socket=wayland
   - --socket=fallback-x11
   - --device=dri
-  - --share=network
   - --talk-name=org.freedesktop.Notifications
-  - --talk-name=org.freedesktop.FileChooser
-  # Tray icon on Wayland
+  # Tray icon
   - --talk-name=org.kde.StatusNotifierWatcher
-  # Ensure correct cursor size on Wayland
+  # Correct cursor size on Wayland
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
-sdk-extensions:
-  - org.freedesktop.Sdk.Extension.node20
+
 modules:
   - name: sleek
     buildsystem: simple
     build-commands:
       - ar x com.github.ransome1.sleek.deb
-      - tar -xf data.tar.* -C /app
-      - find /app/opt/sleek/ -exec chmod -R a-s,go+rX,go-w {} \;
+      - mkdir -p /app
+      - tar -xf data.tar.* -C /app --wildcards './opt/sleek*'
+      - rm -f /app/opt/sleek/chrome-sandbox
+      - chmod -R a-s,go+rX,go-w /app/opt/sleek
       - install -Dm755 sleek-entrypoint.sh /app/bin/sleek
-      - install -Dm644 ./resources/icon.iconset/icon_128x128.png /app/share/icons/hicolor/128x128/apps/com.github.ransome1.sleek.png
-      - install -Dm644 ./resources/icon.iconset/icon_256x256.png /app/share/icons/hicolor/256x256/apps/com.github.ransome1.sleek.png
-      - install -Dm644 ./resources/icon.iconset/icon_512x512.png /app/share/icons/hicolor/512x512/apps/com.github.ransome1.sleek.png
-      - install -Dm644 flatpak/com.github.ransome1.sleek.desktop /app/share/applications/com.github.ransome1.sleek.desktop
-      - install -Dm644 flatpak/com.github.ransome1.sleek.appdata.xml /app/share/metainfo/com.github.ransome1.sleek.appdata.xml
+      - install -Dm644 resources/icon.iconset/icon_128x128.png /app/share/icons/hicolor/128x128/apps/com.github.ransome1.sleek.png
+      - install -Dm644 resources/icon.iconset/icon_256x256.png /app/share/icons/hicolor/256x256/apps/com.github.ransome1.sleek.png
+      - install -Dm644 resources/icon.iconset/icon_512x512.png /app/share/icons/hicolor/512x512/apps/com.github.ransome1.sleek.png
+      - install -Dm644 flatpak/com.github.ransome1.sleek.desktop -t /app/share/applications
+      - install -Dm644 flatpak/com.github.ransome1.sleek.appdata.xml -t /app/share/metainfo
+
     sources:
       - type: git
         url: https://github.com/ransome1/sleek.git
+        tag: v2.2.0
         commit: 4576b50081349cdcd6b11694c8fe870a7032c02c
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+
       - type: script
         dest-filename: sleek-entrypoint.sh
         commands:
-          - |
-            #!/bin/bash
-            export TMPDIR="${XDG_CACHE_HOME:-/tmp}"
-            if [ -n "$WAYLAND_DISPLAY" ] && [ "$XDG_SESSION_TYPE" = "wayland" ]; then
-              exec zypak-wrapper /app/opt/sleek/sleek --ozone-platform=wayland "$@"
-            else
-              exec zypak-wrapper /app/opt/sleek/sleek "$@"
-            fi
+          - export TMPDIR="${XDG_CACHE_HOME:-/tmp}"
+          - exec zypak-wrapper /app/opt/sleek/sleek --ozone-platform-hint=auto "$@"
+
       - type: file
         dest-filename: com.github.ransome1.sleek.deb
         url: https://github.com/ransome1/sleek/releases/download/v2.2.0/sleek-2.2.0-linux-arm64.deb
         sha256: 766dcaeb4acc3f6df135962fb0b7af953621fd9a262be0bbf72ce42f3e6af910
-        only-arches:
-          - aarch64          
+        only-arches: [aarch64]
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ransome1/sleek/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name=="sleek-\($version)-linux-arm64.deb") | .browser_download_url
+
       - type: file
         dest-filename: com.github.ransome1.sleek.deb
         url: https://github.com/ransome1/sleek/releases/download/v2.2.0/sleek-2.2.0-linux-amd64.deb
         sha256: c8fc0efc92b98a12e4ef77939a1d2a23d4a2da866e7db8add55472bb2948062e
-        only-arches:
-          - x86_64
+        only-arches: [x86_64]
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ransome1/sleek/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name=="sleek-\($version)-linux-amd64.deb") | .browser_download_url
